@@ -9,13 +9,19 @@ class HistoryRepository {
   Stream<List<TaskHistoryEntry>> watchForTask(int taskId) {
     final q = db.select(db.taskHistory)
       ..where((h) => h.taskId.equals(taskId))
-      ..orderBy([(h) => OrderingTerm.desc(h.changedAt)]);
+      ..orderBy([
+        (h) => OrderingTerm.desc(h.changedAt),
+        (h) => OrderingTerm.desc(h.id),
+      ]);
     return q.watch();
   }
 
   Future<List<TaskHistoryEntry>> getForTask(int taskId) =>
       (db.select(db.taskHistory)
             ..where((h) => h.taskId.equals(taskId))
-            ..orderBy([(h) => OrderingTerm.desc(h.changedAt)]))
+            ..orderBy([
+              (h) => OrderingTerm.desc(h.changedAt),
+              (h) => OrderingTerm.desc(h.id),
+            ]))
           .get();
 }

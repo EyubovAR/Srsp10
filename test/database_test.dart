@@ -2,6 +2,7 @@
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart' hide isNull;
+import 'package:flutter_test/flutter_test.dart' as flutter_test;
 import 'package:flutterten/database/database.dart';
 import 'package:flutterten/repository/attachment_repository.dart';
 import 'package:flutterten/repository/comment_repository.dart';
@@ -64,7 +65,7 @@ void main() {
   test('3. удаление пользователя', () async {
     final u = await makeUser('Carl', 'carl@test.com');
     await users.delete(u.id);
-    expect(await users.getById(u.id), isNull);
+    expect(await users.getById(u.id), flutter_test.isNull);
   });
 
   test('4. нельзя удалить пользователя с незавершёнными задачами', () async {
@@ -144,7 +145,7 @@ void main() {
     final t = await tasks.create(title: 'T', projectId: p.id, actingUserId: owner.id);
     final h = await history.getForTask(t.id);
     expect(h, hasLength(1));
-    expect(h.first.previousStatus, isNull);
+    expect(h.first.previousStatus, flutter_test.isNull);
     expect(h.first.newStatus, 'todo');
   });
 

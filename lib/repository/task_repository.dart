@@ -262,7 +262,10 @@ class TaskRepository {
     await db.transaction(() async {
       final recentEntries = await (db.select(db.taskHistory)
             ..where((h) => h.taskId.equals(taskId))
-            ..orderBy([(h) => OrderingTerm.desc(h.changedAt)])
+            ..orderBy([
+              (h) => OrderingTerm.desc(h.changedAt),
+              (h) => OrderingTerm.desc(h.id),
+            ])
             ..limit(50))
           .get();
       final statusEntries =
